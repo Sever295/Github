@@ -1,0 +1,26 @@
+{
+  "name": "tradestudio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telegram paper trading competition MVP with a Node.js API and React Mini App.",
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:api dev:web",
+    "dev:api": "npm --workspace @tradestudio/api run dev",
+    "dev:web": "npm --workspace @tradestudio/web run dev",
+    "build": "npm --workspaces run build",
+    "test": "npm --workspaces run test",
+    "lint": "npm --workspaces run lint",
+    "db:migrate": "npm --workspace @tradestudio/api run db:migrate"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "npm-run-all": "latest"
+  }
+}
