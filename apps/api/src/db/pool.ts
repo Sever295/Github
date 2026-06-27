@@ -5,7 +5,7 @@ export const pool = new pg.Pool({
   connectionString: config.DATABASE_URL
 });
 
-export async function query<T = Record<string, unknown>>(text: string, params: unknown[] = []) {
+export async function query<T extends pg.QueryResultRow = pg.QueryResultRow>(text: string, params: unknown[] = []) {
   const result = await pool.query<T>(text, params);
   return result;
 }
